@@ -3,7 +3,11 @@ MPICXX = mpic++
 CXXFLAGS = -std=c++11 -O2 -Wall
 OMPFLAGS = -fopenmp
 
-all: openmp mpi
+
+all: serial openmp mpi
+
+serial: main.cpp
+	$(CXX) $(CXXFLAGS) -o serial main.cpp
 
 openmp: main.cpp openmp.cpp
 	$(CXX) $(CXXFLAGS) $(OMPFLAGS) -DUSE_OPENMP -o openmp main.cpp openmp.cpp
@@ -11,8 +15,9 @@ openmp: main.cpp openmp.cpp
 mpi: main.cpp mpi.cpp
 	$(MPICXX) $(CXXFLAGS) -DUSE_MPI -o mpi main.cpp mpi.cpp
 
+
 clean:
-	rm -f openmp mpi
+	rm -f serial openmp mpi
 
 test_openmp: openmp
 	./openmp inputs/test.csv 4

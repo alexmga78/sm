@@ -58,6 +58,13 @@ extern map<string, int> buildHistogramOpenMP(const vector<DataPoint>& data, int 
 extern map<string, int> buildHistogramMPI(const vector<DataPoint>& data);
 #endif
 
+// Serial implementation
+map<string, int> buildHistogramSerial(const vector<DataPoint>& data) {
+    map<string, int> histogram;
+    for (const auto& dp : data) histogram[dp.type] += dp.value;
+    return histogram;
+}
+
 int main(int argc, char** argv) {
     if (argc < 3) {
         cerr << "Usage: " << argv[0] << " <input_file> <num_threads>" << endl;
@@ -94,12 +101,12 @@ int main(int argc, char** argv) {
 #elif defined(USE_MPI)
     histogram = buildHistogramMPI(data);
 #else
-    if (rank == 0) cerr << "No parallelization method defined" << endl;
-    return 1;
+    // Serial fallback
+    histogram = buildHistogramSerial(data);
 #endif
 
     auto end = chrono::high_resolution_clock::now();
-    auto duration = chrono::duration_cast<chrono::milliseconds>(end - start);
+    auto duration = chrono::duration<double, std::milli>(end - start);
 
     if (rank == 0) {
         printHistogram(histogram);

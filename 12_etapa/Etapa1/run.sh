@@ -17,6 +17,16 @@ fi
 echo "Found ${#INPUT_FILES[@]} files"
 echo ""
 
+# Serial
+echo "0. Serial"
+for input_file in "${INPUT_FILES[@]}"; do
+    filename=$(basename "$input_file")
+    echo "Running: $filename"
+
+    ./serial "$input_file" 1
+    echo ""
+done
+
 # OpenMP
 echo "1. OpenMP"
 for input_file in "${INPUT_FILES[@]}"; do

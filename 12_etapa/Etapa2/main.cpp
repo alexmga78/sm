@@ -105,7 +105,7 @@ int main(int argc, char** argv) {
 #endif
 
     auto end = chrono::high_resolution_clock::now();
-    auto duration = chrono::duration_cast<chrono::milliseconds>(end - start);
+    auto duration = chrono::duration<double, std::milli>(end - start);
 
     if (rank == 0) {
         printHistogram(histogram);
